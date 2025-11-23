@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tasks Board</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">ToDo Planner</a>
+    <a href="/tasks">Board</a>
+    <a class="btn" href="/tasks/new">+ New Task</a>
+</div>
+
+<div class="container">
+
+    <div class="board">
+        <!-- TODO Column -->
+        <div class="column">
+            <h2>To Do</h2>
+            <div th:if="${#lists.isEmpty(todoList)}">No tasks</div>
+            <div class="task-list" th:each="task : ${todoList}">
+                <div class="task-card">
+                    <div class="task-title" th:text="${task.title}">Title</div>
+                    <div class="task-desc" th:text="${task.description}">Description</div>
+                    <div class="task-meta">
+                        <span th:text="${task.dueDate}">Due</span>
+                    </div>
+                    <div class="task-actions">
+                        <a th:href="@{/tasks/move/{id}/{status}(id=${task.id},status='IN_PROGRESS')}" class="small-btn">→</a>
+                        <a th:href="@{/tasks/edit/{id}(id=${task.id})}" class="small-btn">Edit</a>
+                        <a th:href="@{/tasks/delete/{id}(id=${task.id})}" class="small-btn danger" onclick="return confirm('Delete?');">Del</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IN_PROGRESS Column -->
+        <div class="column">
+            <h2>In Progress</h2>
+            <div th:if="${#lists.isEmpty(inProgressList)}">No tasks</div>
+            <div class="task-list" th:each="task : ${inProgressList}">
+                <div class="task-card">
+                    <div class="task-title" th:text="${task.title}">Title</div>
+                    <div class="task-desc" th:text="${task.description}">Description</div>
+                    <div class="task-meta">
+                        <span th:text="${task.dueDate}">Due</span>
+                    </div>
+                    <div class="task-actions">
+                        <a th:href="@{/tasks/move/{id}/{status}(id=${task.id},status='TODO')}" class="small-btn">←</a>
+                        <a th:href="@{/tasks/move/{id}/{status}(id=${task.id},status='DONE')}" class="small-btn">→</a>
+                        <a th:href="@{/tasks/edit/{id}(id=${task.id})}" class="small-btn">Edit</a>
+                        <a th:href="@{/tasks/delete/{id}(id=${task.id})}" class="small-btn danger" onclick="return confirm('Delete?');">Del</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DONE Column -->
+        <div class="column">
+            <h2>Done</h2>
+            <div th:if="${#lists.isEmpty(doneList)}">No tasks</div>
+            <div class="task-list" th:each="task : ${doneList}">
+                <div class="task-card done">
+                    <div class="task-title" th:text="${task.title}">Title</div>
+                    <div class="task-desc" th:text="${task.description}">Description</div>
+                    <div class="task-meta">
+                        <span th:text="${task.dueDate}">Due</span>
+                    </div>
+                    <div class="task-actions">
+                        <a th:href="@{/tasks/move/{id}/{status}(id=${task.id},status='IN_PROGRESS')}" class="small-btn">←</a>
+                        <a th:href="@{/tasks/edit/{id}(id=${task.id})}" class="small-btn">Edit</a>
+                        <a th:href="@{/tasks/delete/{id}(id=${task.id})}" class="small-btn danger" onclick="return confirm('Delete?');">Del</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

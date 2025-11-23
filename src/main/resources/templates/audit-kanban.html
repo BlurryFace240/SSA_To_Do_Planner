@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title>Audit Board - Kanban</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-6 text-gray-800">Audit Board</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- TASK_CREATED Column -->
+        <div>
+            <h2 class="text-xl font-bold mb-4 text-green-600">Task Created</h2>
+            <div th:each="log : ${taskCreated}"
+                 class="bg-white rounded-lg shadow p-4 border-l-8 border-green-400 mb-4 hover:shadow-lg transition-all duration-200">
+                <h3 class="font-bold text-lg mb-1">Task <span th:text="${log.taskId}">1</span></h3>
+                <p class="text-gray-700 text-sm mb-1" th:if="${log.newStatus != null}">
+                    <span class="font-semibold">New Status:</span> <span th:text="${log.newStatus}">TODO</span>
+                </p>
+                <p class="text-gray-500 text-xs mt-2 italic"
+                   th:text="${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')}">
+                    2025-11-23 10:00:00
+                </p>
+            </div>
+        </div>
+
+        <!-- STATUS_CHANGED Column -->
+        <div>
+            <h2 class="text-xl font-bold mb-4 text-blue-600">Status Changed</h2>
+            <div th:each="log : ${statusChanged}"
+                 class="bg-white rounded-lg shadow p-4 border-l-8 border-blue-400 mb-4 hover:shadow-lg transition-all duration-200">
+                <h3 class="font-bold text-lg mb-1">Task <span th:text="${log.taskId}">1</span></h3>
+                <p class="text-gray-700 text-sm mb-1" th:if="${log.oldStatus != null}">
+                    <span class="font-semibold">Old Status:</span> <span th:text="${log.oldStatus}">TODO</span>
+                </p>
+                <p class="text-gray-700 text-sm mb-1" th:if="${log.newStatus != null}">
+                    <span class="font-semibold">New Status:</span> <span th:text="${log.newStatus}">IN_PROGRESS</span>
+                </p>
+                <p class="text-gray-500 text-xs mt-2 italic"
+                   th:text="${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')}">
+                    2025-11-23 10:00:00
+                </p>
+            </div>
+        </div>
+
+        <!-- DELETED Column -->
+        <div>
+            <h2 class="text-xl font-bold mb-4 text-red-600">Deleted</h2>
+            <div th:each="log : ${deleted}"
+                 class="bg-white rounded-lg shadow p-4 border-l-8 border-red-400 mb-4 hover:shadow-lg transition-all duration-200">
+                <h3 class="font-bold text-lg mb-1">Task <span th:text="${log.taskId}">1</span></h3>
+                <p class="text-gray-700 text-sm mb-1" th:if="${log.oldStatus != null}">
+                    <span class="font-semibold">Old Status:</span> <span th:text="${log.oldStatus}">TODO</span>
+                </p>
+                <p class="text-gray-700 text-sm mb-1" th:if="${log.newStatus != null}">
+                    <span class="font-semibold">New Status:</span> <span th:text="${log.newStatus}">IN_PROGRESS</span>
+                </p>
+                <p class="text-gray-500 text-xs mt-2 italic"
+                   th:text="${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')}">
+                    2025-11-23 10:00:00
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create / Edit Task</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">ToDo Planner</a>
+    <a href="/tasks">Board</a>
+</div>
+
+<div class="container">
+    <div class="form-card">
+        <h1 th:text="${task.id} != null ? 'Edit Task' : 'New Task'"></h1>
+
+        <form th:action="${task.id} != null ? @{/tasks/update/{id}(id=${task.id})} : @{/tasks}" method="post">
+            <label>Title</label>
+            <input type="text" th:field="*{task.title}" name="title" required />
+
+            <label>Description</label>
+            <textarea th:field="*{task.description}" name="description" rows="4"></textarea>
+
+            <label>Due Date</label>
+            <input type="date" th:field="*{task.dueDate}" name="dueDate" />
+
+            <label>Status</label>
+            <select th:field="*{task.status}" name="status">
+                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+            </select>
+
+            <div style="margin-top:16px;">
+                <button type="submit" class="btn">Save</button>
+                <a class="btn" href="/tasks" style="background:#6c757d; margin-left:8px;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
